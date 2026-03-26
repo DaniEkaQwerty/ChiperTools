@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hill Cipher · Cipher Tools</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Back</a>
+
+    <header class="tool-header">
+      <div class="badge">04 · Polygraphic Cipher</div>
+      <h1 class="accent">Hill<span style="color:var(--text)"> Cipher</span></h1>
+      <p class="subtitle">A polygraphic substitution cipher based on linear algebra and matrix operations.</p>
+    </header>
+
+    <!-- Mode tabs -->
+    <div class="mode-tabs">
+      <button class="tab-btn active" id="tab-encode" onclick="setMode('encode')">Encode</button>
+      <button class="tab-btn" id="tab-decode" onclick="setMode('decode')">Decode</button>
+    </div>
+
+    <!-- Panel -->
+    <div class="panel">
+      <div class="field">
+        <label for="inputText">Input Text (letters only)</label>
+        <textarea id="inputText" placeholder="Example: HELLO"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Key Matrix (2×2)</label>
+        <div style="display:grid; grid-template-columns: repeat(2, 60px); gap:.5rem;">
+          <input type="number" id="k00" value="3"  min="0" max="25" />
+          <input type="number" id="k01" value="3"  min="0" max="25" />
+          <input type="number" id="k10" value="2"  min="0" max="25" />
+          <input type="number" id="k11" value="5"  min="0" max="25" />
+        </div>
+        <span class="error" id="matrixError"></span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <button class="run-btn" onclick="run()">Run</button>
+        <button class="run-btn" style="background:transparent;color:var(--muted);border-color:var(--border);box-shadow:none;" onclick="reset()">Reset</button>
+      </div>
+
+      <div class="field">
+        <label>Output Result</label>
+        <div class="output-box" id="outputBox">—</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>How it works:</strong> Text is divided into blocks of 2 letters, then multiplied by the 2×2 key matrix modulo 26.
+      The key matrix must be invertible modulo 26 (determinant ≠ 0 and has an inverse modulo 26).
+      Non-letter characters are ignored, and the text is padded with <em>X</em> if its length is odd.
+    </div>
+
+  </div>
+  <script src="hill.js"></script>
+</body>
+</html>

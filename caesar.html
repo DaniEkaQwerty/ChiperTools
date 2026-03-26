@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Caesar Cipher · Cipher Tools</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="caesar.js"></script>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Back</a>
+
+    <header class="tool-header">
+      <div class="badge">01 · Substitution Cipher</div>
+      <h1 class="accent">Caesar<span style="color:var(--text)"> Cipher</span></h1>
+      <p class="subtitle">Shift each letter by a fixed number of positions in the alphabet</p>
+    </header>
+
+    <!-- Mode tabs -->
+    <div class="mode-tabs">
+      <button class="tab-btn active" id="tab-encode" onclick="setMode('encode')">Encode</button>
+      <button class="tab-btn" id="tab-decode" onclick="setMode('decode')">Decode</button>
+    </div>
+
+    <!-- Panel -->
+    <div class="panel">
+      <div class="field">
+        <label for="inputText">Text Input</label>
+        <textarea id="inputText" placeholder="Enter text here..."></textarea>
+      </div>
+
+      <!-- Shift input (encode + decode-single) -->
+      <div class="field" id="shiftField">
+        <label for="shiftVal">Shift (0–25)</label>
+        <input type="number" id="shiftVal" value="3" min="0" max="25" />
+      </div>
+
+      <!-- Sub-tabs untuk decode -->
+      <div class="field" id="decodeSubField" style="display:none;">
+        <label>Mode Decode</label>
+        <div class="sub-tabs">
+          <button class="sub-tab active" id="sub-single" onclick="setDecodeMode('single')">Single Shift</button>
+          <button class="sub-tab" id="sub-all" onclick="setDecodeMode('all')">All Possibilities</button>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <button class="run-btn" onclick="run()">Run</button>
+        <button class="run-btn" style="background:transparent;color:var(--muted);border-color:var(--border);box-shadow:none;" onclick="reset()">Reset</button>
+      </div>
+
+      <div class="field">
+        <label>Result</label>
+        <div class="output-box" id="outputBox">—</div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="info-box">
+      <strong>How it works:</strong> The Caesar cipher shifts each letter by a fixed number of positions in the alphabet.
+      Example: shift=3 → A→D, B→E, Z→C. Non-alphabetic characters are left unchanged.
+      Decode = encode with shift <em>26 − n</em>.
+    </div>
+
+  </div>
+</body>
+</html>

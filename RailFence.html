@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rail Fence Cipher · Cipher Tools</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="railfence.js"></script>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Back</a>
+
+    <header class="tool-header">
+      <div class="badge">02 · Transposition Cipher</div>
+      <h1 class="accent">Rail Fence<span style="color:var(--text)"> Cipher</span></h1>
+    </header>
+
+    <!-- Mode tabs -->
+    <div class="mode-tabs">
+      <button class="tab-btn active" id="tab-encode" onclick="setMode('encode')">Encode</button>
+      <button class="tab-btn" id="tab-decode" onclick="setMode('decode')">Decode</button>
+    </div>
+
+    <!-- Panel -->
+    <div class="panel">
+      <div class="field">
+        <label for="inputText">Text Input</label>
+        <textarea id="inputText" placeholder="Type text here..."></textarea>
+      </div>
+
+      <div class="field" id="railsField">
+        <label for="railsVal">Number of Rails</label>
+        <input type="number" id="railsVal" value="3" min="2" />
+        <span class="error" id="railsError"></span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <button class="run-btn" onclick="run()">Run</button>
+        <button class="run-btn" style="background:transparent;color:var(--muted);border-color:var(--border2);box-shadow:none;" onclick="reset()">Reset</button>
+      </div>
+
+      <div class="field">
+        <label>Result</label>
+        <div id="outputBox" class="output-box">—</div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="info-box">
+      <strong>How it works:</strong> Text is written in a zig-zag pattern on a number of "rails" (rows).
+      Then it is read row by row from top to bottom. Example with 3 rails: <br/>
+      <code>H . . . O . . . L<br/>
+      . E . L . . W . R . D<br/>
+      . . L . . . O . .</code><br/>
+      → ciphertext: <code>HOLELWRDLO</code>
+    </div>
+
+  </div>
+</body>
+</html>
